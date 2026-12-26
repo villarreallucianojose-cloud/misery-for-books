@@ -1,1 +1,41 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>harry potter · archivo literario</title>
+  </head>
+  <body>
+    <div data-layout="header"></div>
 
+    <main>
+      <h1>harry potter</h1>
+      <p>guía por cursos, casas y ediciones cargadas en el archivo.</p>
+
+      <ul id="lista-saga"></ul>
+    </main>
+
+    <div data-layout="footer"></div>
+
+    <script src="../js/layout.js" defer></script>
+    <script type="module">
+      import { loadBooks, sortBooks, filterBooks } from "../js/catalog.js";
+
+      const books = await loadBooks("../data/libros.json");
+      const sagaBooks = sortBooks(
+        filterBooks(books, { saga: "harry-potter" }),
+        "anio"
+      );
+
+      const host = document.querySelector("#lista-saga");
+      host.innerHTML = sagaBooks.length
+        ? sagaBooks
+            .map(
+              (b) =>
+                `<li><strong>(${b.anio})</strong> ${b.titulo} <em>[${b.formato} · ${b.estado}]</em><br>${b.nota || ""}</li>`
+            )
+            .join("")
+        : "<li>todavía no hay títulos cargados en esta saga.</li>";
+    </script>
+  </body>
+</html>
