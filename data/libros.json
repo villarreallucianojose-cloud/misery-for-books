@@ -1,0 +1,35 @@
+[
+  {
+    "id": "christie-1926-ackroyd",
+    "titulo": "el asesinato de roger ackroyd",
+    "autor": "agatha christie",
+    "apellido": "christie",
+    "anio": 1926,
+    "saga": "poirot",
+    "formato": "epub",
+    "estado": "leido",
+    "nota": "giro clásico que define el género."
+  },
+  {
+    "id": "matheson-1954-leyenda",
+    "titulo": "soy leyenda",
+    "autor": "richard matheson",
+    "apellido": "matheson",
+    "anio": 1954,
+    "saga": "independiente",
+    "formato": "epub",
+    "estado": "leido",
+    "nota": "tensión claustrofóbica y final seco."
+  },
+  {
+    "id": "king-1986-it",
+    "titulo": "it",
+    "autor": "stephen king",
+    "apellido": "king",
+    "anio": 1986,
+    "saga": "stephen-king",
+    "formato": "fisico",
+    "estado": "leido",
+    "nota": "edición tapa dura; memoria e infancia como terror."
+  }
+]
