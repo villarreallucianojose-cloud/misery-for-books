@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>listas y órdenes de lectura · archivo literario</title>
+  </head>
+  <body>
+    <div data-layout="header"></div>
+
+    <main>
+      <h1>órdenes de lectura</h1>
+      <p>recorridos temáticos construidos a partir de la misma base en <code>data/libros.json</code>.</p>
+
+      <section>
+        <h2>detectives y misterio clásico</h2>
+        <ul id="lista-poirot"></ul>
+      </section>
+
+      <section>
+        <h2>terror y universos conectados</h2>
+        <ul id="lista-terror"></ul>
+      </section>
+    </main>
+
+    <div data-layout="footer"></div>
+
+    <script src="./js/layout.js" defer></script>
+    <script type="module">
+      import { loadBooks, sortBooks, filterBooks } from "./js/catalog.js";
+
+      const books = await loadBooks("./data/libros.json");
+
+      function pintarLista(selector, items) {
+        const host = document.querySelector(selector);
+        if (!host) return;
+        host.innerHTML = items.length
+          ? items
+              .map((b) => `<li>(${b.anio}) ${b.apellido} — ${b.titulo}</li>`)
+              .join("")
+          : "<li>sin títulos cargados todavía.</li>";
+      }
+
+      const poirot = sortBooks(
+        filterBooks(books, { saga: "poirot" }),
+        "anio"
+      );
+      const terror = sortBooks(
+        books.filter((b) => b.saga === "stephen-king" || b.saga === "independiente"),
+        "apellido-anio"
+      );
+
+      pintarLista("#lista-poirot", poirot);
+      pintarLista("#lista-terror", terror);
+    </script>
+  </body>
+</html>
