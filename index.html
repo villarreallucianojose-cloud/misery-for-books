@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>archivo literario</title>
+  </head>
+  <body>
+    <div data-layout="header"></div>
+
+    <main>
+      <section>
+        <h1>archivo literario</h1>
+        <p>catálogo personal ordenado por apellido de autor y año de publicación.</p>
+
+        <form action="./catalogo.html" method="get">
+          <label for="q">buscar en el archivo</label>
+          <input id="q" name="q" type="search" placeholder="título, autor o año" />
+          <button type="submit">buscar</button>
+        </form>
+      </section>
+
+      <section>
+        <h2>sagas</h2>
+        <ul>
+          <li><a href="./sagas/stephen-king.html">stephen king</a></li>
+          <li><a href="./sagas/harry-potter.html">harry potter</a></li>
+          <li><a href="./sagas/cancion-hielo-y-fuego.html">canción de hielo y fuego</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <div data-layout="footer"></div>
+
+    <script src="./js/layout.js" defer></script>
+  </body>
+</html>
