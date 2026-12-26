@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>catálogo · archivo literario</title>
+  </head>
+  <body>
+    <div data-layout="header"></div>
+
+    <main>
+      <h1>catálogo</h1>
+
+      <form id="filtros">
+        <label for="buscar">buscar</label>
+        <input id="buscar" type="search" placeholder="título, autor o año" />
+
+        <label for="saga">saga</label>
+        <select id="saga">
+          <option value="">todas</option>
+          <option value="poirot">poirot</option>
+          <option value="independiente">independiente</option>
+          <option value="stephen-king">stephen king</option>
+          <option value="harry-potter">harry potter</option>
+          <option value="cancion-hielo-y-fuego">canción de hielo y fuego</option>
+        </select>
+
+        <label for="estado">estado</label>
+        <select id="estado">
+          <option value="">todos</option>
+          <option value="leido">leído</option>
+          <option value="pendiente">pendiente</option>
+        </select>
+
+        <label for="orden">orden</label>
+        <select id="orden">
+          <option value="apellido-anio">apellido y año</option>
+          <option value="anio">año</option>
+        </select>
+      </form>
+
+      <ul id="lista-libros"></ul>
+    </main>
+
+    <div data-layout="footer"></div>
+
+    <script src="./js/layout.js" defer></script>
+    <script type="module">
+      import { loadBooks, sortBooks, filterBooks } from "./js/catalog.js";
+
+      const params = new URLSearchParams(window.location.search);
+      const inputBuscar = document.querySelector("#buscar");
+      const selectSaga = document.querySelector("#saga");
+      const selectEstado = document.querySelector("#estado");
+      const selectOrden = document.querySelector("#orden");
+      const lista = document.querySelector("#lista-libros");
+
+      inputBuscar.value = params.get("q") || "";
+
+      let books = [];
+
+      function render() {
+        const filtrados = filterBooks(books, {
+          query: inputBuscar.value,
+          saga: selectSaga.value,
+          estado: selectEstado.value,
+        });
+        const ordenados = sortBooks(filtrados, selectOrden.value);
+
+        lista.innerHTML = ordenados.length
+          ? ordenados
+              .map(
+                (b) =>
+                  `<li><strong>${b.apellido}</strong> (${b.anio}) — ${b.titulo} <em>[${b.formato} · ${b.estado}]</em><br>${b.nota || ""}</li>`
+              )
+              .join("")
+          : "<li>no hay coincidencias.</li>";
+      }
+
+      books = await loadBooks("./data/libros.json");
+      render();
+
+      for (const el of [inputBuscar, selectSaga, selectEstado, selectOrden]) {
+        el.addEventListener("input", render);
+        el.addEventListener("change", render);
+      }
+    </script>
+  </body>
+</html>
