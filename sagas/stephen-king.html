@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>stephen king · archivo literario</title>
+  </head>
+  <body>
+    <div data-layout="header"></div>
+
+    <main>
+      <h1>stephen king</h1>
+      <p>cronología de lecturas, universos conectados y notas de edición.</p>
+
+      <ul id="lista-saga"></ul>
+    </main>
+
+    <div data-layout="footer"></div>
+
+    <script src="../js/layout.js" defer></script>
+    <script type="module">
+      import { loadBooks, sortBooks, filterBooks } from "../js/catalog.js";
+
+      const books = await loadBooks("../data/libros.json");
+      const sagaBooks = sortBooks(
+        filterBooks(books, { saga: "stephen-king" }),
+        "anio"
+      );
+
+      const host = document.querySelector("#lista-saga");
+      host.innerHTML = sagaBooks.length
+        ? sagaBooks
+            .map(
+              (b) =>
+                `<li><strong>(${b.anio})</strong> ${b.titulo} <em>[${b.formato} · ${b.estado}]</em><br>${b.nota || ""}</li>`
+            )
+            .join("")
+        : "<li>todavía no hay títulos cargados en esta saga.</li>";
+    </script>
+  </body>
+</html>
